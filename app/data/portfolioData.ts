@@ -55,6 +55,7 @@ export const PROJECTS_DATA: AppProject[] = [
     platform: ["Web"],
     status: "OFFLINE",
     githubUrl: "https://github.com/dustin-ctrl/smahai-smart-delivery",
+    demoUrl: "https://youtu.be/uPqN_XPEHl8",
 
     title: "スマ配",
     subtitle: "少しの不在を、再配達にしない。",
@@ -117,7 +118,7 @@ export const PROJECTS_DATA: AppProject[] = [
     imageUrl: "/images/smahai.png",
 
     galleryImages: [
-      "/videos/sumahai-demo.m4v",
+      "https://youtu.be/uPqN_XPEHl8",
       "/images/sumahai-2.jpg",
       "/images/sumahai-3.jpg"
     ],
@@ -178,7 +179,7 @@ export const PROJECTS_DATA: AppProject[] = [
     imageUrl: "/images/clipgym-thumbnail-v2.png",
     galleryImages: [
       "/images/clipgym2.jpg",
-      "/images/clipfit2.png",
+      "/images/clipfit2.webp",
     ],
     duration: "10日",
     teamSize: "個人",

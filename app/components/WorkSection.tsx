@@ -252,6 +252,20 @@ const WorkSection = React.forwardRef(
                             unoptimized={project.imageUrl.startsWith("http")}
                           />
                         )}
+                        {hasDetails && project.demoUrl && (
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            tabIndex={isCenter ? 0 : -1}
+                            onClick={(event) => event.stopPropagation()}
+                            onKeyDown={(event) => event.stopPropagation()}
+                            aria-label={`${projectTitle}のデモ動画を開く`}
+                            className="absolute bottom-2 right-2 z-10 border-2 border-black bg-black px-2.5 py-1.5 font-mono text-[9px] sm:text-xs font-black tracking-wider text-white shadow-[3px_3px_0_0_#fbbf24] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#fbbf24] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amber-400 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                          >
+                            PLAY DEMO ↗
+                          </a>
+                        )}
                       </div>
 
                       {/* 表面の「概要」 */}
