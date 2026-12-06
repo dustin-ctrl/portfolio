@@ -85,7 +85,7 @@ const ProfileSection = React.forwardRef(
         <div className="w-full max-w-5xl mx-auto px-6 sm:px-12 md:px-24 flex flex-col items-start">
           
           {/* ─── 01 / WHO AM I セクション ─── */}
-          <div className="w-full shrink-0 text-left mb-12 sm:mb-20">
+          <div id="who-am-i" className="w-full shrink-0 text-left mb-12 sm:mb-20 scroll-mt-24 sm:scroll-mt-32">
             <div className="mb-6 sm:mb-8 select-none">
               <h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-wider text-slate-900 font-sans uppercase">
                 01 / WHO AM I

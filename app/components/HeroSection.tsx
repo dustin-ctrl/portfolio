@@ -54,6 +54,13 @@ export default function HeroSection({ isReady }: HeroSectionProps) {
             </span>
           </p>
           <p className="mt-6 max-w-2xl text-sm sm:text-lg font-bold leading-relaxed text-slate-600">
+            <a
+              href="#who-am-i"
+              className="font-black text-slate-900 underline decoration-amber-400 decoration-4 underline-offset-4 transition-colors hover:bg-amber-100 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+            >
+              髙橋孝太朗
+            </a>
+            です。
             大学院で情報工学を専攻しています。
             身近な課題や自身の体験を起点に、Web・iOSアプリなどを開発しています。
             このサイトでは、個人開発やハッカソンで生まれた成果物を紹介します。
