@@ -62,15 +62,16 @@ body {
 
 .platform-collision-tag {
   position: absolute;
-  animation: 5.5s ease-in-out infinite;
 }
 
 .platform-collision-tag[data-side="left"] {
-  animation-name: platform-collision-left;
+  left: 2px;
+  animation: platform-collision-left 5.5s ease-in-out infinite;
 }
 
 .platform-collision-tag[data-side="right"] {
-  animation-name: platform-collision-right;
+  right: 2px;
+  animation: platform-collision-right 5.5s ease-in-out infinite;
 }
 
 .platform-collision-label {
@@ -99,7 +100,7 @@ body {
     animation: none;
   }
 
-  .platform-collision-tag,
+  .platform-collision-tag[data-side],
   .platform-collision-label {
     position: static;
     animation: none;
