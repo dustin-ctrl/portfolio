@@ -179,7 +179,7 @@ const WorkSection = React.forwardRef(
                       <div className="shrink-0 mb-2">
                         <div className="flex items-center justify-between gap-2 mb-1">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-xs sm:text-sm font-mono text-slate-950 font-black">0{index + 1} {"//"} </span>
+                            <span className="text-xs sm:text-sm font-mono text-slate-950 font-black">{String(index + 1).padStart(2, "0")} {"//"} </span>
                             <div className="inline-flex gap-1 min-w-0 overflow-hidden">
                                   {Array.isArray(project.platform) ? (
                                     project.platform.map((plat, platIdx) => (
