@@ -20,6 +20,7 @@ export interface AppProject {
   tech: string[]; // 詳細モーダルの中でのみ使用
   comments: string[]; // 表紙の下部にハッシュタグ形式で表示
   overview: string;
+  overviewReference?: { label: string; url: string; description: string };
   problem: string;
   architecture: string;
   architectureFlow?: ArchitectureStep[];

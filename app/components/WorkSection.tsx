@@ -143,6 +143,8 @@ const WorkSection = React.forwardRef(
                 const isRight = offset === 1;
                 const projectTitle = project.title.replace(/<[^>]*>/g, "");
                 const hasDetails = project.showDetails !== false;
+                const websiteUrl = !hasDetails ? project.linkUrl : undefined;
+                const imageLink = !hasDetails ? websiteUrl ?? project.demoUrl : undefined;
                 
                 // 💡 非アクティブカードを滑らかに左右へ逃がすスタイル定義
                 let transformStyle = "opacity-0 pointer-events-none scale-75 z-0 invisible";
@@ -204,10 +206,15 @@ const WorkSection = React.forwardRef(
                           <span className="text-[10px] sm:text-sm font-mono font-black text-slate-600">{project.year}</span>
                         </div>
                         
-                        <h3 
-                          className="font-mono font-sans text-xl sm:text-2xl md:text-4xl font-black text-slate-900 tracking-[-0.05em] line-clamp-1 leading-none group-hover:text-amber-500 transition-colors mb-0"
-                          dangerouslySetInnerHTML={{ __html: project.title }}
-                        />    
+                        <h3 className={`font-sans text-xl sm:text-2xl font-black text-slate-900 tracking-[-0.05em] group-hover:text-amber-500 transition-colors mb-0 ${websiteUrl ? "md:text-3xl leading-tight" : "md:text-4xl line-clamp-1 leading-none"}`}>
+                          {websiteUrl ? (
+                            <a href={websiteUrl} target="_blank" rel="noopener noreferrer" tabIndex={isCenter ? 0 : -1} className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
+                              {projectTitle}
+                            </a>
+                          ) : (
+                            <span dangerouslySetInnerHTML={{ __html: project.title }} />
+                          )}
+                        </h3>
 
                         {/* TITLEの直下にSUBTITLEを表示 */}
                         {project.subtitle && (
@@ -219,12 +226,13 @@ const WorkSection = React.forwardRef(
                       
                       {/* 画像エリア */}
                       <div className="w-full aspect-video relative bg-white rounded-lg sm:rounded-xl overflow-hidden border-2 border-black mb-2.5 shrink-0 mx-auto">
-                        {!hasDetails && project.demoUrl ? (
+                        {imageLink ? (
                           <a
-                            href={project.demoUrl}
+                            href={imageLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`${projectTitle}のデモ動画を開く`}
+                            tabIndex={isCenter ? 0 : -1}
+                            aria-label={websiteUrl ? `${projectTitle}のWebサイトを開く` : `${projectTitle}のデモ動画を開く`}
                             className="absolute inset-0 z-10 block focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-amber-400"
                           >
                             <Image
@@ -236,9 +244,9 @@ const WorkSection = React.forwardRef(
                               className="object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
                               unoptimized={project.imageUrl.startsWith("http")}
                             />
-                            <span className="absolute bottom-2 right-2 border-2 border-black bg-black px-2.5 py-1.5 font-mono text-[9px] sm:text-xs font-black tracking-wider text-white shadow-[3px_3px_0_0_#fbbf24]">
+                            {!websiteUrl && <span className="absolute bottom-2 right-2 border-2 border-black bg-black px-2.5 py-1.5 font-mono text-[9px] sm:text-xs font-black tracking-wider text-white shadow-[3px_3px_0_0_#fbbf24]">
                               PLAY DEMO ↗
-                            </span>
+                            </span>}
                           </a>
                         ) : (
                           <Image
@@ -269,9 +277,17 @@ const WorkSection = React.forwardRef(
                       </div>
 
                       {/* 表面の「概要」 */}
-                      <p className="text-slate-600 text-xs sm:text-sm md:text-base font-medium leading-relaxed px-0.5 overflow-hidden transition-all duration-300 line-clamp-5 md:line-clamp-3">
+                      <p className={`text-slate-600 text-xs sm:text-sm md:text-base font-medium leading-relaxed px-0.5 ${project.overviewReference ? "" : "overflow-hidden transition-all duration-300 line-clamp-5 md:line-clamp-3"}`}>
                         {project.overview}
                       </p>
+                      {project.overviewReference && (
+                        <p className="mt-1.5 px-0.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                          <a href={project.overviewReference.url} target="_blank" rel="noopener noreferrer" tabIndex={isCenter ? 0 : -1} className="font-semibold underline underline-offset-2 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2">
+                            {project.overviewReference.label}
+                          </a>
+                          {project.overviewReference.description}
+                        </p>
+                      )}
                     </div>
 
                     {/* カード内下部コントロール */}
@@ -290,16 +306,17 @@ const WorkSection = React.forwardRef(
                           <span className="hidden sm:inline">VIEW DETAILS</span>
                           <span className="text-xs sm:text-sm">↗</span>
                         </span>
-                      ) : project.githubUrl ? (
+                      ) : websiteUrl || project.githubUrl ? (
                         <a
-                          href={project.githubUrl}
+                          href={websiteUrl ?? project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(event) => event.stopPropagation()}
                           className="shrink-0 inline-flex items-center gap-1.5 border-2 border-black bg-black px-2.5 py-1.5 sm:px-3.5 sm:py-2 font-mono text-[9px] sm:text-xs font-black tracking-wider text-white shadow-[3px_3px_0_0_#fbbf24] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#fbbf24] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amber-400 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
-                          aria-label={`${projectTitle}のGitHubを開く`}
+                          tabIndex={isCenter ? 0 : -1}
+                          aria-label={websiteUrl ? `${projectTitle}のWebサイトを開く` : `${projectTitle}のGitHubを開く`}
                         >
-                          GITHUB
+                          {websiteUrl ? "VIEW WEBSITE" : "GITHUB"}
                           <span className="text-xs sm:text-sm" aria-hidden="true">↗</span>
                         </a>
                       ) : (

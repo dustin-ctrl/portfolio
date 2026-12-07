@@ -2,6 +2,30 @@ import { AppProject } from "../types/portfolio";
 
 export const PROJECTS_DATA: AppProject[] = [
   {
+    id: "kobekatsu-garconne",
+    platform: ["Web"],
+    status: "ONLINE",
+    linkUrl: "https://kobekatsugarconne.vercel.app/",
+    title: "美術工房ギャルソンヌ｜KOBE◆KATSU",
+    subtitle: "地域の美術クラブのWebサイト",
+    year: "2026",
+    role: "Webサイト制作",
+    tech: ["Next.js", "React", "TypeScript"],
+    comments: ["ホームページ制作"],
+    overview: "神戸市の「コベカツ」に参加する美術工房ギャルソンヌのWebサイトを制作しました。活動日程を確認できるほか、ギャラリーでは活動の様子や参加者の作品を紹介しています。",
+    overviewReference: {
+      label: "コベカツ（KOBE◆KATSU）",
+      url: "https://kobe-katsu.smartkobe-portal.com/",
+      description: "は、中学生が放課後や休日に、地域の人たちとスポーツや文化・芸術活動に参加できる神戸市の取り組みです。",
+    },
+    problem: "",
+    architecture: "",
+    highlight: "",
+    imageUrl: "/images/kobekatsu-garconne.jpg",
+    galleryImages: ["/images/kobekatsu-garconne.jpg"],
+    showDetails: false,
+  },
+  {
     id: "kago-os",
     platform: ["Web", "Mobile"],
     status: "ONLINE",
