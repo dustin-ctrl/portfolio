@@ -28,7 +28,7 @@ export const PROJECTS_DATA: AppProject[] = [
   {
     id: "kago-os",
     platform: ["Web", "Mobile"],
-    status: "ONLINE",
+    status: "OFFLINE",
     githubUrl: "https://github.com/jphacks/hs_2604",
     demoUrl: "https://youtu.be/XD6icBN-xMQ",
     title: "KAGO/OS",
@@ -49,7 +49,7 @@ export const PROJECTS_DATA: AppProject[] = [
   {
     id: "simple-editor",
     platform: ["Desktop"],
-    status: "OFFLINE",
+    status: "ONLINE",
     githubUrl: "https://github.com/dustin-ctrl/simple-editor",
     title: "Simple Editor",
     subtitle: "書くことだけに、集中する。",
