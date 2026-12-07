@@ -29,7 +29,87 @@ body {
   outline-color: #f59e0b;
 }
 
+@keyframes development-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.development-marquee-track {
+  animation: development-marquee-scroll 20s linear infinite;
+}
+
+.development-marquee:hover .development-marquee-track,
+.development-marquee[data-paused="true"] .development-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes platform-collision-left {
+  0%, 100% { left: 2px; transform: translateX(0); animation-timing-function: ease-in; }
+  50% { left: 50%; transform: translateX(-100%); animation-timing-function: ease-out; }
+}
+
+@keyframes platform-collision-right {
+  0%, 100% { right: 2px; transform: translateX(0); animation-timing-function: ease-in; }
+  50% { right: 50%; transform: translateX(100%); animation-timing-function: ease-out; }
+}
+
+@keyframes platform-collision-impact {
+  0%, 48%, 54%, 100% { transform: none; }
+  50% { transform: scale(0.93, 1.1); }
+  52% { transform: translateY(-2px); }
+}
+
+.platform-collision-tag {
+  position: absolute;
+  animation: 5.5s ease-in-out infinite;
+}
+
+.platform-collision-tag[data-side="left"] {
+  animation-name: platform-collision-left;
+}
+
+.platform-collision-tag[data-side="right"] {
+  animation-name: platform-collision-right;
+}
+
+.platform-collision-label {
+  animation: platform-collision-impact 5.5s linear infinite;
+}
+
+.platform-collision-tag[data-side="left"] .platform-collision-label {
+  transform-origin: right center;
+}
+
+.platform-collision-tag[data-side="right"] .platform-collision-label {
+  transform-origin: left center;
+}
+
+.platform-collision:hover :is(.platform-collision-tag, .platform-collision-label),
+.platform-collision[data-paused="true"] :is(.platform-collision-tag, .platform-collision-label) {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .development-marquee {
+    overflow-x: auto;
+  }
+
+  .development-marquee-track {
+    animation: none;
+  }
+
+  .platform-collision-tag,
+  .platform-collision-label {
+    position: static;
+    animation: none;
+  }
+
+  .development-marquee-duplicate,
+  .tag-motion-toggle {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

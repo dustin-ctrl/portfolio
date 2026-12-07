@@ -8,11 +8,38 @@ interface ProfileSectionProps {
   activeSection: string;
 }
 
+const developmentTags = [
+  "TypeScript", "React", "Next.js", "Tailwind CSS", "JavaScript",
+  "Swift", "SwiftUI", "Kotlin", "PHP", "MySQL", "Python",
+];
+const platformTags = ["ServiceNow", "AWS"];
+
+function TagMotionButton({ controls, paused, label, onToggle }: {
+  controls: string;
+  paused: boolean;
+  label: string;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-controls={controls}
+      aria-label={`${label}の動きを${paused ? "再開" : "一時停止"}`}
+      onClick={onToggle}
+      className="tag-motion-toggle grid size-8 shrink-0 place-items-center rounded-md border-2 border-black bg-white text-xs font-black text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+    </button>
+  );
+}
+
 const ProfileSection = React.forwardRef(
   ({ activeSection }: ProfileSectionProps, ref: ForwardedRef<HTMLDivElement>) => {
     
     // 💡 アイコン中心・バッジトリガーのクラッカーアニメーション用
     const [isPopped, setIsPopped] = useState(false);
+    const [isTechScrollPaused, setIsTechScrollPaused] = useState(false);
+    const [isPlatformMotionPaused, setIsPlatformMotionPaused] = useState(false);
 
     const handlePop = (e: React.MouseEvent | React.TouchEvent) => {
       e.stopPropagation();
@@ -269,12 +296,25 @@ const ProfileSection = React.forwardRef(
                   </span>
                   <div className="font-black text-slate-900 tracking-wider">DEVELOPMENT</div>
                 </div>
-                <div className="md:col-span-8 flex flex-wrap gap-2">
-                  {["Python","JavaScript","Next.js", "iOS / Swift", "PHP",  "Kotlin", "Tailwind CSS"].map((tech) => (
-                    <span key={tech} className="px-3 py-1 bg-white text-slate-900 text-xs font-black tracking-wide border-2 border-black rounded-md shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] uppercase">
-                      {tech}
-                    </span>
-                  ))}
+                <div className="flex w-full min-w-0 max-w-lg items-center gap-2 md:col-span-8">
+                  <div
+                    id="development-tags"
+                    className="development-marquee min-w-0 flex-1 overflow-hidden"
+                    data-paused={isTechScrollPaused}
+                  >
+                    <div className="development-marquee-track flex w-max">
+                      {[false, true].map((isDuplicate) => (
+                        <ul key={String(isDuplicate)} aria-hidden={isDuplicate || undefined} className={`flex shrink-0 gap-2 whitespace-nowrap py-0.5 pr-2 ${isDuplicate ? "development-marquee-duplicate" : ""}`}>
+                          {developmentTags.map((tech) => (
+                            <li key={tech} className="px-3 py-1 bg-white text-slate-900 text-xs font-black tracking-wide border-2 border-black rounded-md shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] uppercase">
+                              {tech}
+                            </li>
+                          ))}
+                        </ul>
+                      ))}
+                    </div>
+                  </div>
+                  <TagMotionButton controls="development-tags" paused={isTechScrollPaused} label="技術タグ" onToggle={() => setIsTechScrollPaused((paused) => !paused)} />
                 </div>
               </div>
 
@@ -285,13 +325,17 @@ const ProfileSection = React.forwardRef(
                   </span>
                   <div className="font-black text-slate-900 tracking-wider">PLATFORM</div>
                 </div>
-                <div className="md:col-span-8 flex flex-col items-start gap-1">
-                  <span className="px-3 py-1 bg-slate-900 text-white text-xs font-black tracking-wider border-2 border-black rounded-md shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] uppercase">
-                    ServiceNow
-                  </span>
-                  <span className="text-[11px] font-bold text-slate-600 font-mono mt-1">
-                    (App Engine / Flow Designer)
-                  </span>
+                <div className="flex w-full min-w-0 max-w-lg items-center gap-2 md:col-span-8">
+                  <ul id="platform-tags" data-paused={isPlatformMotionPaused} className="platform-collision relative flex h-8 min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap">
+                    {platformTags.map((platform, index) => (
+                      <li key={platform} className="platform-collision-tag" data-side={index === 0 ? "left" : "right"}>
+                        <span className="platform-collision-label block rounded-md border-2 border-black bg-slate-900 px-3 py-1 text-xs font-black tracking-wider text-white uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                          {platform}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <TagMotionButton controls="platform-tags" paused={isPlatformMotionPaused} label="プラットフォームタグ" onToggle={() => setIsPlatformMotionPaused((paused) => !paused)} />
                 </div>
               </div>
 
